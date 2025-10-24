@@ -2,8 +2,8 @@ package controller
 
 import (
 	"encoding/json"
+	"fmt"
 	"gin-user-center/app/common"
-	"gin-user-center/app/config"
 	"gin-user-center/app/middleware"
 	"gin-user-center/app/model"
 	"gin-user-center/app/service"
@@ -15,7 +15,7 @@ import (
 )
 
 /**
- * 用户注册
+ * 管理员注册
  */
 func Register(c *gin.Context) {
 	ctx := middleware.Context{Ctx: c}
@@ -25,28 +25,27 @@ func Register(c *gin.Context) {
 		return
 	}
 
-	user := model.User{
+	Adminstrator := model.Adminstrator{
 		Phone:    p.Phone,
 		Name:     p.Name,
 		Password: p.Password,
-		Avatar:   p.Avatar,
 	}
-	u, err := service.AddUser(user)
+	adminstrator, err := service.AddAdminstrator(Adminstrator)
 	if err != nil {
 		ctx.Response(common.ERROR, err.Error(), nil)
 		return
 	}
 
 	data := gin.H{
-		"userId": u.UserId,
-		"name":   u.Name,
+		"adminstratorId": adminstrator.AdminstratorId,
+		"name":           adminstrator.Name,
 	}
 
 	ctx.Response(common.SUCCESS, nil, data)
 }
 
 /**
- * 用户登录
+ * 管理员登录
  */
 func Login(c *gin.Context) {
 	ctx := middleware.Context{Ctx: c}
@@ -56,16 +55,15 @@ func Login(c *gin.Context) {
 		return
 	}
 
-	u, err := service.Login(p.Phone, p.Password)
+	adminstrator, err := service.AddAdminstratorLogin(p.Phone, p.Password)
 	if err != nil {
 		ctx.Response(common.ERROR, err.Error(), nil)
 		return
 	}
 
 	data := gin.H{
-		"userId": u.UserId,
-		"name":   u.Name,
-		"avatar": config.Conf.File.UrlPrefix + u.Avatar,
+		"adminstratorId": adminstrator.AdminstratorId,
+		"name":           adminstrator.Name,
 	}
 
 	value, err := json.Marshal(data)
@@ -75,18 +73,22 @@ func Login(c *gin.Context) {
 	}
 	session := sessions.Default(c)
 	session.Set(common.SESSION_KEY, string(value))
+	id := session.Get(common.SESSION_KEY)
+	fmt.Println(id)
 	session.Save()
 	ctx.Response(common.SUCCESS, nil, data)
 }
 
 /**
- * 退出登录
+ * 管理员登出
  */
 func Logout(c *gin.Context) {
 	ctx := middleware.Context{Ctx: c}
 
 	session := sessions.Default(c)
 	session.Clear()
+	id := session.Get(common.SESSION_KEY)
+	fmt.Println(id)
 	session.Save()
 	data := gin.H{}
 

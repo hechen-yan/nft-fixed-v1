@@ -27,4 +27,20 @@ const (
 	TIME_FORMAT = "2006-01-02 15:04:05"
 
 	BASE_SALT = "@#$%^&*0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+	//booK
+	CREATE_ERROR     = "添加书籍失败"
+	NO_UPDATE        = "没有更新"
+	UPDATE_FAILER    = "书籍更新失败"
+	DELETE_ERROR     = "删除书籍失败"
+	GET_DETAIL_ERROR = "获取书籍信息失败"
+
+	//author
+	CREATE_AUTHOR_ERROR = "添加作者失败"
+	DELETE_AUTHOR_ERROR = "删除作者失败"
+
+	//nft
+	INVALID_BOOKID  = "铸币失败"
+	NO_BOOK_ID      = "铸币失败"
+	NFT_CREATE_FAIL = "铸币失败"
+	Batch_Fail      = "批量化失败"
 )

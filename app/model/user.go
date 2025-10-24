@@ -1,9 +1,5 @@
 package model
 
-import (
-	"gin-user-center/app/database/mysql"
-)
-
 type User struct {
 	UserId    int       `json:"userId" gorm:"primary_key;auto_increment" description:"用户id"`
 	Phone     string    `json:"phone" gorm:"size:32;unique_index;not null" description:"手机号"`
@@ -14,11 +10,4 @@ type User struct {
 	CreatedAt LocalTime `json:"createdAt" description:"创建时间"`
 	UpdatedAt LocalTime `json:"ureatedAt" description:"更新时间"`
 	Invalid   string    `json:"invalid" gorm:"type:char(1);default:'N';not null" description:"是否有效"`
-}
-
-// 是否存在
-func IsExist(phone string) bool {
-	var user User
-	noExist := mysql.DB.Where("phone = ?", phone).First(&user).RecordNotFound()
-	return !noExist
 }
